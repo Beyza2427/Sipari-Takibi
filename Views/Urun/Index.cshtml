@@ -1,0 +1,77 @@
+﻿@model IEnumerable<SiparisTakibi.Models.Urun>
+
+@{
+    ViewData["Title"] = "Ürün Listesi";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="text-primary fw-bold m-0">Ürün Listesi</h1>
+        <p class="text-muted m-0">Mevcut ürünleri ve stok durumlarını aşağıdan inceleyebilirsiniz.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">
+        +  Yeni Ürün Ekle
+    </a>
+</div>
+
+<hr />
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>
+                            @Html.DisplayNameFor(model => model.UrunKodu)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.UrunAdi)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Marka)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Kalan)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Fiyat)
+                        </th>
+                        <th class="text-end pe-4">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <span class="border rounded px-2 py-1 bg-light text-muted small fw-semibold">
+                                    @Html.DisplayFor(modelItem => item.UrunKodu)
+                                </span>
+                            </td>
+                            <td class="fw-semibold">
+                                @Html.DisplayFor(modelItem => item.UrunAdi)
+                            </td>
+                            <td class="text-muted">
+                                @Html.DisplayFor(modelItem => item.Marka)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Kalan)
+                            </td>
+                            <td class="fw-bold text-success">
+                                ₺@Html.DisplayFor(modelItem => item.Fiyat)
+                            </td>
+                            <td class="text-end pe-3">
+                                <div class="btn-group btn-group-sm" role="group">
+                                    <a asp-action="Edit" asp-route-id="@item.UrunId" class="btn btn-outline-secondary">Düzenle</a>
+                                    <a asp-action="Details" asp-route-id="@item.UrunId" class="btn btn-outline-info">Detay</a>
+                                    <a asp-action="Delete" asp-route-id="@item.UrunId" class="btn btn-outline-danger">Sil</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

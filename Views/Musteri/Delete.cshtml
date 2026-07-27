@@ -1,0 +1,58 @@
+﻿@model SiparisTakibi.Models.Musteri
+
+@{
+    ViewData["Title"] = "Müşteri Sil";
+}
+
+<h1 class="text-primary fw-bold">Müşteri Sil</h1>
+<p class="text-muted">Bu kaydı silmek istediğinizden emin misiniz?</p>
+<hr />
+
+<div class="row">
+    <div class="col-md-8 col-lg-6">
+        <div class="card border-primary shadow-sm">
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4 text-muted">
+                        @Html.DisplayNameFor(model => model.MusteriKodu)
+                    </dt>
+                    <dd class="col-sm-8 fw-semibold">
+                        @Html.DisplayFor(model => model.MusteriKodu)
+                    </dd>
+
+                    <dt class="col-sm-4 text-muted">
+                        @Html.DisplayNameFor(model => model.MusteriAdi)
+                    </dt>
+                    <dd class="col-sm-8 fw-semibold">
+                        @Html.DisplayFor(model => model.MusteriAdi)
+                    </dd>
+
+                    <dt class="col-sm-4 text-muted">
+                        @Html.DisplayNameFor(model => model.Telefon)
+                    </dt>
+                    <dd class="col-sm-8">
+                        @Html.DisplayFor(model => model.Telefon)
+                    </dd>
+
+                    <dt class="col-sm-4 text-muted">
+                        @Html.DisplayNameFor(model => model.ToplamBakiye)
+                    </dt>
+                    <dd class="col-sm-8 fw-bold">
+                        @Html.DisplayFor(model => model.ToplamBakiye) ₺
+                    </dd>
+                </dl>
+            </div>
+            <div class="card-footer bg-light">
+                <form asp-action="Delete" class="d-flex gap-2">
+                    <input type="hidden" asp-for="MusteriId" />
+                    <button type="submit" class="btn btn-primary">
+                        Sil
+                    </button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">
+                        Vazgeç ve Listeye Dön
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

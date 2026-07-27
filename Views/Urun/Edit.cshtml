@@ -1,0 +1,68 @@
+﻿@model SiparisTakibi.Models.Urun
+
+@{
+    ViewData["Title"] = "Ürün Düzenle";
+}
+
+<h1 class="text-primary fw-bold">Ürün Düzenle</h1>
+<p class="text-muted">Mevcut ürün bilgilerini aşağıdan güncelleyebilirsiniz.</p>
+<hr />
+
+<div class="row">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <form asp-action="Edit">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <input type="hidden" asp-for="UrunId" />
+
+                    <div class="form-group mb-3">
+                        <label asp-for="UrunKodu" class="form-label fw-semibold">Ürün Kodu</label>
+                        <input asp-for="UrunKodu" class="form-control" placeholder="Ürün kodunu giriniz" />
+                        <span asp-validation-for="UrunKodu" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="UrunAdi" class="form-label fw-semibold">Ürün Adı</label>
+                        <input asp-for="UrunAdi" class="form-control" placeholder="Ürün adını giriniz" />
+                        <span asp-validation-for="UrunAdi" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="Marka" class="form-label fw-semibold">Marka</label>
+                        <input asp-for="Marka" class="form-control" placeholder="Marka giriniz" />
+                        <span asp-validation-for="Marka" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="Kalan" class="form-label fw-semibold">Stok Adedi</label>
+                        <input asp-for="Kalan" class="form-control" type="number" />
+                        <span asp-validation-for="Kalan" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label asp-for="Fiyat" class="form-label fw-semibold">Fiyat (₺)</label>
+                        <input asp-for="Fiyat" class="form-control" type="number" step="0.01" />
+                        <span asp-validation-for="Fiyat" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-group d-flex gap-2">
+                        <button type="submit" class="btn btn-primary px-4">
+                            Kaydet
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">
+                            Listeye Dön
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

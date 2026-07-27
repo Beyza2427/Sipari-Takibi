@@ -1,0 +1,55 @@
+﻿@model SiparisTakibi.Models.Musteri
+
+@{
+    ViewData["Title"] = "Müşteri Detayları";
+}
+
+<h1 class="text-primary fw-bold">Müşteri Detayları</h1>
+<p class="text-muted">Müşteriye ait genel bilgileri aşağıda inceleyebilirsiniz.</p>
+<hr />
+
+<div class="row">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4 text-muted">
+                        @Html.DisplayNameFor(model => model.MusteriKodu)
+                    </dt>
+                    <dd class="col-sm-8 fw-semibold">
+                        @Html.DisplayFor(model => model.MusteriKodu)
+                    </dd>
+
+                    <dt class="col-sm-4 text-muted">
+                        @Html.DisplayNameFor(model => model.MusteriAdi)
+                    </dt>
+                    <dd class="col-sm-8 fw-semibold">
+                        @Html.DisplayFor(model => model.MusteriAdi)
+                    </dd>
+
+                    <dt class="col-sm-4 text-muted">
+                        @Html.DisplayNameFor(model => model.Telefon)
+                    </dt>
+                    <dd class="col-sm-8">
+                        @Html.DisplayFor(model => model.Telefon)
+                    </dd>
+
+                    <dt class="col-sm-4 text-muted">
+                        @Html.DisplayNameFor(model => model.ToplamBakiye)
+                    </dt>
+                    <dd class="col-sm-8 fw-bold text-success">
+                        @Html.DisplayFor(model => model.ToplamBakiye) ₺
+                    </dd>
+                </dl>
+            </div>
+            <div class="card-footer bg-light d-flex gap-2">
+                <a asp-action="Edit" asp-route-id="@Model?.MusteriId" class="btn btn-primary">
+                    Düzenle
+                </a>
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    Listeye Dön
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

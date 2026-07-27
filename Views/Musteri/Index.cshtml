@@ -1,0 +1,85 @@
+﻿@model IEnumerable<SiparisTakibi.Models.Musteri>
+
+@{
+    ViewData["Title"] = "Müşteri Listesi";
+}
+
+<!-- Başlık ve Aksiyon Alanı -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold text-primary mb-1">Müşteri Yönetimi</h2>
+        <p class="text-muted small mb-0">Sistemde kayıtlı müşterileri görüntüleyebilir ve yönetebilirsiniz.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary d-inline-flex align-items-center gap-2 shadow-sm">
+        + Yeni Müşteri Ekle
+    </a>
+</div>
+
+<!-- Müşteri Listesi Kartı -->
+<div class="card border-0 shadow-sm rounded-3">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">Müşteri Kodu</th>
+                        <th>Müşteri Adı</th>
+                        <th>Telefon</th>
+                        <th>Toplam Bakiye</th>
+                        <th class="text-end pe-4">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="ps-4">
+                                    <span class="badge bg-light text-dark border font-monospace fs-6">
+                                        @item.MusteriKodu
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="fw-semibold text-dark">@item.MusteriAdi</div>
+                                </td>
+                                <td>
+                                    <a href="tel:@item.Telefon" class="text-decoration-none text-muted">
+                                        @item.Telefon
+                                    </a>
+                                </td>
+                                <td>
+                                    <span class="fw-bold @(item.ToplamBakiye > 0 ? "text-danger" : "text-success")">
+                                        @string.Format("{0:C2}", item.ToplamBakiye)
+                                    </span>
+                                </td>
+                                <td class="text-end pe-4">
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <a asp-action="Edit" asp-route-id="@item.MusteriId" class="btn btn-outline-secondary d-inline-flex align-items-center gap-1">
+                                            Düzenle
+                                        </a>
+                                        <a asp-action="Details" asp-route-id="@item.MusteriId" class="btn btn-outline-info d-inline-flex align-items-center gap-1">
+                                           Detay
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@item.MusteriId" class="btn btn-outline-danger d-inline-flex align-items-center gap-1">
+                                            Sil
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center py-4 text-muted">
+                                <i class="bi bi-inbox fs-2 d-block mb-2"></i>
+                                Henüz kayıtlı bir müşteri bulunmuyor.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

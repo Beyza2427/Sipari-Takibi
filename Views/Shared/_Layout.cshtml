@@ -1,0 +1,67 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - Sipariş Takibi</title> <!--sayfa başlığını dinamik değiştirir-->
+
+    <link rel="icon" type="image/png" href="~/favicon.png" />
+
+    <!-- Bootstrap CSS ve Özel Stiller -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/SiparisTakibi.styles.css" asp-append-version="true" />
+
+    <!-- Bootstrap İkon Kütüphanesi -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- ÜST MENÜ (NAVBAR) -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4 shadow-sm px-3">
+            <div class="container-fluid p-0 d-flex align-items-center">
+
+                <!-- En Sola Yaslı Logo ve Başlık -->
+                <a class="navbar-brand d-flex align-items-center m-0 p-0" asp-controller="Home" asp-action="Index">
+                    <img src="~/logo.png" alt="Site Logosu" height="32" class="me-2">
+                    <span class="fw-bold fs-5">Sipariş Takibi</span>
+                </a>
+
+                <!-- Arada Belirgin Boşluk İle Sıralanan Menü Linkleri -->
+                <div class="d-flex align-items-center gap-3 gap-md-4 ms-5">
+                    <a class="nav-link text-white fw-semibold p-0" asp-controller="Home" asp-action="Index"><i class="bi bi-house-door me-1"></i>Anasayfa</a>
+                    <a class="nav-link text-white fw-semibold p-0" asp-controller="Musteri" asp-action="Index"><i class="bi bi-people me-1"></i>Müşteriler</a>
+                    <a class="nav-link text-white fw-semibold p-0" asp-controller="Urun" asp-action="Index"><i class="bi bi-box-seam me-1"></i>Ürünler</a>
+                    <a class="nav-link text-white fw-semibold p-0" asp-controller="Siparis" asp-action="Index"><i class="bi bi-receipt me-1"></i>Tüm Siparişler</a>
+                    <a class="nav-link text-white fw-semibold p-0" asp-controller="Siparis" asp-action="Create"><i class="bi bi-plus-circle me-1"></i>Yeni Sipariş</a>
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+    <!-- ANA İÇERİK ALANI -->
+    <div class="container pb-5">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- ALT BİLGİ (FOOTER) -->
+    <footer class="border-top footer text-muted py-3 mt-auto bg-light">
+        <div class="container text-secondary">
+            &copy; 2026 - Sipariş Takibi
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT DOSYALARI -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+﻿@model SiparisTakibi.Models.Urun
+
+@{
+    ViewData["Title"] = "Yeni Ürün Ekle";
+}
+
+<div class="container mt-4">
+    <!-- Üst Başlık ve Listeye Dön Butonu -->
+    <div class="d-flex justify-content-between align-items-center mb-1">
+        <h2 class="text-primary fw-bold mb-0">Yeni Ürün Ekle</h2>
+        <a asp-action="Index" class="btn btn-outline-secondary btn-sm px-3 py-2">
+            Listeye Dön
+        </a>
+    </div>
+    <p class="text-muted mb-4">Sisteme yeni bir ürün kaydı eklemek için bilgileri doldurun.</p>
+
+    <!-- Form Kartı -->
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card border-0 shadow-sm p-4">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <!-- Ürün Kodu -->
+                    <div class="mb-3">
+                        <label class="form-label">Ürün Kodu</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-muted">#</span>
+                            <input asp-for="UrunKodu" class="form-control" placeholder="Örn: URN-001" />
+                        </div>
+                        <span asp-validation-for="UrunKodu" class="text-danger"></span>
+                    </div>
+
+                    <!-- Ürün Adı -->
+                    <div class="mb-3">
+                        <label class="form-label">Ürün Adı</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-muted">
+                                <i class="bi bi-box-seam"></i>
+                            </span>
+                            <input asp-for="UrunAdi" class="form-control" placeholder="Ürün adını giriniz" />
+                        </div>
+                        <span asp-validation-for="UrunAdi" class="text-danger"></span>
+                    </div>
+
+                    <!-- Marka -->
+                    <div class="mb-3">
+                        <label class="form-label">Marka</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-muted">
+                                <i class="bi bi-tag"></i>
+                            </span>
+                            <input asp-for="Marka" class="form-control" placeholder="Örn: Logitech, Samsung" />
+                        </div>
+                        <span asp-validation-for="Marka" class="text-danger"></span>
+                    </div>
+
+                    <!-- Stok Adedi (Kalan) -->
+                    <div class="mb-3">
+                        <label class="form-label">Stok Adedi</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-muted">
+                                <i class="bi bi-layers"></i>
+                            </span>
+                            <input asp-for="Kalan" class="form-control" placeholder="0" />
+                        </div>
+                        <span asp-validation-for="Kalan" class="text-danger"></span>
+                    </div>
+
+                    <!-- Fiyat -->
+                    <div class="mb-1">
+                        <label class="form-label">Fiyat</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-muted">₺</span>
+                            <input asp-for="Fiyat" class="form-control" placeholder="0,00" />
+                        </div>
+                        <span asp-validation-for="Fiyat" class="text-danger"></span>
+                    </div>
+                    <small class="text-muted d-block mb-4">Ürünün KDV dahil satış fiyatını belirtebilirsiniz.</small>
+
+                    <hr class="my-4 text-muted" />
+
+                    <!-- İptal ve Kaydet Butonları -->
+                    <div class="d-flex justify-content-end gap-2">
+                        <a asp-action="Index" class="btn btn-light border px-4">İptal</a>
+                        <button type="submit" class="btn btn-primary px-4">Kaydet</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

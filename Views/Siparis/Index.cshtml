@@ -1,0 +1,91 @@
+﻿@model IEnumerable<SiparisTakibi.Models.Sipari>
+
+@{
+    ViewData["Title"] = "Tüm Siparişler";
+}
+
+<div class="container mt-4">
+    <!-- Başlık ve Buton Alanı -->
+    <div class="d-flex justify-content-between align-items-center mb-1">
+        <h2 class="text-primary fw-bold mb-0" style="color: #0d6efd;">Tüm Sipariş İşlemleri</h2>
+        <a asp-action="Create" class="btn btn-primary px-3" style="background-color: #0d6efd;">+ Yeni Sipariş Oluştur</a>
+    </div>
+    <p class="text-muted mb-4">Sistemde kayıtlı olan tüm sipariş detaylarını aşağıdan inceleyebilirsiniz.</p>
+
+    <!-- Tablo Kartı -->
+    <div class="card border-light shadow-sm" style="border-radius: 8px; overflow: hidden;">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0" style="background-color: #ffffff;">
+                <thead class="bg-white border-bottom">
+                    <tr>
+                        <th class="py-3 px-3 text-dark fw-bold" style="width: 12%; border-top: none;">Sipariş No</th>
+                        <th class="py-3 text-dark fw-bold" style="width: 18%; border-top: none;">Müşteri</th>
+                        <th class="py-3 text-dark fw-bold" style="width: 15%; border-top: none;">Tarih</th>
+                        <th class="py-3 text-dark fw-bold" style="border-top: none;">Sipariş Detayı (Ürün - Miktar - Fiyat)</th>
+                        <th class="py-3 text-center text-dark fw-bold" style="width: 12%; border-top: none;">Durum</th>
+                        <th class="py-3 px-3 text-end text-dark fw-bold" style="width: 15%; border-top: none;">Toplam Tutar</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white">
+                    @if (Model != null && Model.Any())
+                    {
+                        @foreach (var siparis in Model)
+                        {
+                            decimal toplamTutar = 0;
+                            <tr>
+                                <td class="px-3 fw-bold text-secondary">@siparis.IslemNo</td>
+                                <td class="fw-medium text-dark">@(siparis.Musteri != null ? siparis.Musteri.MusteriAdi : "-")</td>
+                                <td class="text-muted">@siparis.IslemTarih.ToString("dd.MM.yyyy HH:mm")</td>
+                                <td>
+                                    <ul class="list-unstyled mb-0">
+                                        @if (siparis.SiparisDetays != null)
+                                        {
+                                            @foreach (var detay in siparis.SiparisDetays)
+                                            {
+                                                var tutar = (detay.Miktar) * (detay.Fiyat);
+                                                toplamTutar += tutar;
+                                                <li class="py-1">
+                                                    <span class="text-secondary">•</span>
+                                                    @(detay.Urun != null ? detay.Urun.UrunAdi : "Ürün")
+                                                    - <strong class="text-dark">@detay.Miktar Adet</strong>
+                                                    <span class="text-muted">x @detay.Fiyat.ToString("C2")</span>
+                                                </li>
+                                            }
+                                        }
+                                    </ul>
+                                </td>
+
+                                <!-- Durum Kolonu -->
+                                <td class="text-center">
+                                    <form asp-action="DurumGuncelle" method="post">
+                                        <input type="hidden" name="id" value="@siparis.SiparisId" />
+
+                                        <select name="yeniDurum" class="form-select form-select-sm" onchange="this.form.submit()">
+                                            <option value="Beklemede" selected="@(siparis.Durumu == "Beklemede")">Beklemede</option>
+                                            <option value="Hazırlanıyor" selected="@(siparis.Durumu == "Hazırlanıyor")">Hazırlanıyor</option>
+                                            <option value="Kargoda" selected="@(siparis.Durumu == "Kargoda")">Kargoda</option>
+                                            <option value="Teslim Edildi" selected="@(siparis.Durumu == "Teslim Edildi")">Teslim Edildi</option>
+                                            <option value="İptal Edildi" selected="@(siparis.Durumu == "İptal Edildi")">İptal Edildi</option>
+                                        </select>
+                                    </form>
+                                </td>
+
+                                <td class="text-end fw-bold text-success px-3" style="font-size: 1.05rem;">
+                                    @toplamTutar.ToString("C2")
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center py-4 text-muted bg-white">
+                                Henüz kaydedilmiş bir sipariş bulunmamaktadır.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

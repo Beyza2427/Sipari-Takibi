@@ -1,0 +1,111 @@
+﻿@model SiparisTakibi.Models.SiparisOlusturViewModel
+
+@{
+    ViewData["Title"] = "Yeni Sipariş Oluştur";
+    var urunListesi = ViewBag.Urunler as SelectList;
+}
+
+<div class="container mt-4">
+    <!-- Üst Başlık ve Listeye Dön Butonu -->
+    <div class="d-flex justify-content-between align-items-center mb-1">
+        <h2 class="text-primary fw-bold mb-0" style="color: #0d6efd;">Yeni Sipariş Oluştur</h2>
+        <a asp-action="Index" class="btn btn-outline-secondary btn-sm px-3 py-2" style="background-color: #fff; color: #6c757d; border-color: #ced4da;">
+             Listeye Dön
+        </a>
+    </div>
+    <p class="text-muted mb-4">Müşteriyi seçip sipariş kalemlerini ekleyebilirsiniz.</p>
+
+    <!-- Form Kartı -->
+    <div class="card border-light shadow-sm p-4" style="border-radius: 8px;">
+        <form asp-action="Create" method="post">
+
+            <!-- Müşteri Seçimi -->
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <label class="form-label text-dark fw-bold">Müşteri Seçin</label>
+                    <select asp-for="MusteriId" class="form-select" asp-items="ViewBag.Musteriler" required>
+                        <option value="">-- Müşteri Seçiniz --</option>
+                    </select>
+                    <span asp-validation-for="MusteriId" class="text-danger"></span>
+                </div>
+            </div>
+
+            <h5 class="text-secondary fw-bold mb-3">Sipariş Kalemleri</h5>
+
+            <!-- Ürünler Tablosu -->
+            <div class="table-responsive mb-3">
+                <table class="table table-hover align-middle" id="urunlerTable">
+                    <thead class="bg-light border-bottom">
+                        <tr>
+                            <th class="py-2 text-dark">Ürün</th>
+                            <th class="py-2 text-dark" style="width: 180px;">Adet</th>
+                            <th class="py-2 text-center text-dark" style="width: 100px;">İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody id="urunSatirlari">
+                        <!-- Dinamik satırlar JS ile eklenecek -->
+                    </tbody>
+                </table>
+            </div>
+
+            <button type="button" class="btn btn-outline-primary btn-sm mb-4" onclick="satirEkle()">
+                + Ürün Ekle
+            </button>
+
+            <hr class="my-3" style="opacity: 0.15;" />
+
+            <!-- Sağ Alttaki Butonlar -->
+            <div class="d-flex justify-content-end gap-2">
+                <a asp-action="Index" class="btn btn-light text-dark px-4" style="background-color: #f8f9fa;">İptal</a>
+                <button type="submit" class="btn btn-primary px-4" style="background-color: #0d6efd;">
+                     Siparişi Kaydet
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Gizli Şablon (Urun Select Seçenekleri İçin Güvenli Yöntem) -->
+<select id="urunOptionsSource" style="display:none;">
+    @if (urunListesi != null)
+    {
+        foreach (var item in urunListesi)
+        {
+            <option value="@item.Value">@item.Text</option>
+        }
+    }
+</select>
+
+@section Scripts {
+    <script>
+        let index = 0;
+
+        function satirEkle() {
+            // Gizli select alanındaki option'ları güvenli bir şekilde çekiyoruz
+            const urunOptions = $('#urunOptionsSource').html();
+
+            const tr = `
+                <tr>
+                    <td>
+                        <select name="Kalemler[${index}].UrunId" class="form-select" required>
+                            <option value="">-- Ürün Seç --</option>
+                            ${urunOptions}
+                        </select>
+                    </td>
+                    <td>
+                        <input type="number" name="Kalemler[${index}].Adet" class="form-control" value="1" min="1" required />
+                    </td>
+                    <td class="text-center">
+                        <button type="button" class="btn btn-outline-danger btn-sm" onclick="$(this).closest('tr').remove()">Sil</button>
+                    </td>
+                </tr>
+            `;
+            $('#urunSatirlari').append(tr);
+            index++;
+        }
+
+        $(document).ready(function () {
+            satirEkle();
+        });
+    </script>
+}
